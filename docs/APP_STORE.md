@@ -11,6 +11,7 @@
 | 副标题 | 归于精确，望向无限 |
 | 英文副标题 | Return to precision. Look toward the infinite. |
 | Bundle ID | `com.ntpush.summa`（需在 App Store Connect 注册同名 App ID） |
+| SKU（Vendor ID） | `SUMMA_IOS_001`（仅字母、数字与下划线，创建后永久不可改、不可复用） |
 | 版本 / 构建号 | 1.0 (1) |
 | 类别 | 主类别：工具；次类别：教育（可选） |
 | 定价 | 免费（无内购、无广告） |
