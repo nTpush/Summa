@@ -113,7 +113,15 @@ Constellation figures are artistic interpretations, not astronomical positioning
 
 ## 7. App Store 截图（已按叙事顺序编号）
 
-真机截图存放在 `docs/screenshots/`，均为 1290 × 2796 竖屏 PNG（符合 6.9 英寸「灵动岛大屏 iPhone」尺寸要求，无 Alpha 通道，每张 < 8 MB），按下列顺序上传：
+真机截图按**设备尺寸**分目录存放在 `docs/screenshots/`，均为竖屏 PNG、无 Alpha 通道、每张 < 8 MB。**按 App Store Connect 当前槽位选对应目录上传，不要混用尺寸**（否则会报 `File dimensions are invalid`）：
+
+| 目录 | 分辨率 | 对应槽位 | 说明 |
+|---|---|---|---|
+| `6.3-inch/` | 1179 × 2556 | 配备灵动岛的 iPhone（中等显示屏） | **App Store 必需项**，iPhone 16 Pro / 17 Pro / 18 Pro 等 |
+| `6.9-inch/` | 1320 × 2868 | 配备灵动岛的 iPhone（大显示屏） | 推荐主尺寸，旗舰大屏原生分辨率 |
+| `6.7-inch/` | 1290 × 2796 | 配备灵动岛的 iPhone（大显示屏，备用） | 真机原始尺寸，部分槽位不接受，报错时改用 `6.9-inch/` |
+
+每个目录内均按下列顺序编号：
 
 | 顺序 | 文件 | 画面 | 表达 |
 |---|---|---|---|
@@ -140,6 +148,6 @@ Constellation figures are artistic interpretations, not astronomical positioning
 - [ ] 在 GitHub 仓库 Settings → Pages → Build and deployment 选择 `main` 分支 `/docs` 目录，保存后确认 `https://ntpush.github.io/Summa/privacy.html` 可访问（作为 App Store Connect 隐私政策 URL）。
 - [ ] 更换联系邮箱（如需要）：同步修改 `StarMap/AppInfo.swift` 的 `AppInfo.contactEmail`、`docs/privacy.html`、`docs/index.html` 与本文。
 - [ ] 真机验收：横竖屏、安全区、VoiceOver、动态字体、低电量、后台恢复、剪贴板、分享、飞行模式重启、A/B 切换后历史一致性。
-- [ ] 上传 `docs/screenshots/` 中按 01→02→03 顺序编号的 6.9 英寸 iPhone 截图（星尘模式 / 科学模式 / 观星轨迹）；如需要再补科学抽屉、历史与隐私页，以及 6.3 英寸或 iPad Pro 13 英寸尺寸。
+- [ ] 按槽位上传 `docs/screenshots/6.3-inch/`（1179×2556，必需）与 `6.9-inch/`（1320×2868，推荐）中按 01→02→03 顺序编号的截图；如需要再补科学抽屉、历史与隐私页，以及 iPad Pro 13 英寸尺寸。
 - [ ] 在 App Store Connect 创建 App，填入上述资料、上传 1024×1024 App Icon 与截图，通过 Xcode Organizer 上传归档，提交审核。
 - [ ] 建议先通过 TestFlight 在真机跑一轮再正式提交。
