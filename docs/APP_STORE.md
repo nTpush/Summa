@@ -120,6 +120,7 @@ Constellation figures are artistic interpretations, not astronomical positioning
 | `6.3-inch/` | 1179 × 2556 | 配备灵动岛的 iPhone（中等显示屏） | **App Store 必需项**，iPhone 16 Pro / 17 Pro / 18 Pro 等 |
 | `6.9-inch/` | 1320 × 2868 | 配备灵动岛的 iPhone（大显示屏） | 推荐主尺寸，旗舰大屏原生分辨率 |
 | `6.7-inch/` | 1290 × 2796 | 配备灵动岛的 iPhone（大显示屏，备用） | 真机原始尺寸，部分槽位不接受，报错时改用 `6.9-inch/` |
+| `ipad-13-inch/` | 2064 × 2752 | 13 英寸 iPad Pro（M4/M5） | **App 支持 iPad 时的必需项**，缺少会阻止「添加以供审核」 |
 
 每个目录内均按下列顺序编号：
 
@@ -160,7 +161,7 @@ App Store Connect「产品页面信息」中的 Header 与 Search Results 是**�
 - [ ] 在 GitHub 仓库 Settings → Pages → Build and deployment 选择 `main` 分支 `/docs` 目录，保存后确认 `https://ntpush.github.io/Summa/privacy.html` 可访问（作为 App Store Connect 隐私政策 URL）。
 - [ ] 更换联系邮箱（如需要）：同步修改 `StarMap/AppInfo.swift` 的 `AppInfo.contactEmail`、`docs/privacy.html`、`docs/index.html` 与本文。
 - [ ] 真机验收：横竖屏、安全区、VoiceOver、动态字体、低电量、后台恢复、剪贴板、分享、飞行模式重启、A/B 切换后历史一致性。
-- [ ] 在「App 预览和截屏」区域按槽位上传 `docs/screenshots/6.3-inch/`（1179×2556，必需）与 `6.9-inch/`（1320×2868，推荐）中按 01→02→03 顺序编号的竖屏截图；**不要**把竖屏截图拖到上方 Header / Search Results 横幅位。
+- [ ] 在「App 预览和截屏」区域按槽位上传 `docs/screenshots/6.3-inch/`（1179×2556，iPhone 必需）、`6.9-inch/`（1320×2868，推荐）与 `ipad-13-inch/`（2064×2752，iPad 必需）中按 01→02→03 顺序编号的竖屏截图；**不要**把竖屏截图拖到上方 Header / Search Results 横幅位。
 - [ ] 可选：在「产品页面信息」的 Header / Search Results 上传 `docs/creative/` 中的横幅素材（或留空由系统自动使用截图）。
 - [ ] 在 App Store Connect 创建 App，填入上述资料、上传 1024×1024 App Icon 与截图，通过 Xcode Organizer 上传归档，提交审核。
 - [ ] 建议先通过 TestFlight 在真机跑一轮再正式提交。
