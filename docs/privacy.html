@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summa · 星尘计算器 — 隐私政策</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 48px 22px 80px;
+    background: #f7f3ec; color: #3c3026;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    line-height: 1.8;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 30px; font-weight: 300; letter-spacing: .02em; margin: 0 0 6px; }
+  .sub { color: #8a7b6c; font-size: 13px; margin: 0 0 8px; }
+  .en { color: #9d8e7f; font-size: 12px; font-style: italic; margin: 0 0 32px; }
+  section { border-top: 1px solid #e4dacd; padding: 22px 0 4px; }
+  h2 { font-size: 16px; font-weight: 500; margin: 0 0 10px; }
+  p { font-size: 14px; color: #5d4e41; margin: 0 0 12px; }
+  a { color: #8b5a2b; }
+  .contact {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin: 12px 0; padding: 10px 14px;
+    background: #efe8dd; border-radius: 10px;
+  }
+  .contact code { font-size: 14px; flex: 1; }
+  button {
+    border: 1px solid #d5c6b4; background: #fbf8f3; color: #5d4e41;
+    border-radius: 8px; padding: 6px 12px; font-size: 12px; cursor: pointer;
+  }
+  button:hover { background: #e9dfd1; }
+  footer { margin-top: 36px; font-size: 12px; color: #9d8e7f; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #171a26; color: #eae3d8; }
+    .sub, .en, footer { color: #9a93a8; }
+    section { border-color: #2c3142; }
+    p { color: #c3bbd0; }
+    .contact { background: #222739; }
+    .contact code { color: #f0e9df; }
+    button { background: #2a3045; color: #e4dccf; border-color: #3d445d; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Summa · 星尘计算器</h1>
+  <p class="sub">隐私政策 · 生效日期：2026 年 12 月 29 日 · 版本 1.0</p>
+  <p class="en">Return to precision. Look toward the infinite.</p>
+
+  <section>
+    <h2>一、概述</h2>
+    <p>Summa（星尘计算器）是一款完全离线运行的计算器。我们不收集、不保存、不上传任何个人信息或计算内容，也不需要注册账号。本政策说明应用在设备本机保存了哪些数据，以及您如何管理它们。</p>
+  </section>
+
+  <section>
+    <h2>二、我们不收集的信息</h2>
+    <p>不收集姓名、电话、邮箱、账号密码、通讯录、照片、精确位置、设备唯一标识或广告标识符；不接入任何第三方统计、崩溃上报、广告或分析 SDK；应用内无网络请求，也不需要联网即可完成全部计算功能。仅当您主动使用系统分享面板或邮件客户端时，才会调用系统能力。</p>
+  </section>
+
+  <section>
+    <h2>三、仅保存在本机的数据</h2>
+    <p>1. 偏好设置：角度单位、计算精度、显示表达式、触觉反馈，以及星尘模式的配色、按键音、视差与动效开关，保存在系统 UserDefaults 中。</p>
+    <p>2. 计算历史：最多 50 条，每条仅包含算式、结果与模式标识，保存在本机 UserDefaults，并在星尘模式与科学模式之间共享。</p>
+    <p>3. 星尘模式网页本地存储：同一份偏好与历史会以浏览器本地存储（localStorage）形式保存在本应用的私有 WebView 容器中，不与 Safari 或其他应用互通。</p>
+    <p>4. 删除方式：在任一模式打开「历史记录」，点「清空」并确认，即可删除全部计算记录；卸载应用会一并删除所有本机数据。应用未启用 iCloud 同步或云端备份。</p>
+  </section>
+
+  <section>
+    <h2>四、设备传感器与权限</h2>
+    <p>星尘模式可在设置中开启「随设备倾斜」，此时会读取设备运动与方向数据，仅用于背景与星体的实时视差效果，不写入记录、不上传、不用于身份识别。开启低电量模式或系统「减少动态效果」时会自动停止读取。应用不申请位置、相机、麦克风、照片或通讯录权限。</p>
+  </section>
+
+  <section>
+    <h2>五、剪贴板与分享</h2>
+    <p>只有您主动点「复制结果」或长按结果选择「复制结果」时，才会写入系统剪贴板；只有主动选择「分享结果」时，才会调起系统分享面板。应用不会在后台读取剪贴板内容。</p>
+  </section>
+
+  <section>
+    <h2>六、第三方服务与儿童隐私</h2>
+    <p>应用不含第三方 SDK、广告、应用内购买或外部追踪链接，不面向 13 岁以下儿童，也不会有意收集任何儿童信息。系统分享面板与邮件客户端由操作系统提供，其数据处理遵循对应系统的隐私规则。</p>
+  </section>
+
+  <section>
+    <h2>七、政策更新与联系我们</h2>
+    <p>若未来版本改变数据处理方式，我们会同步更新本页内容与生效日期，不会在未经说明的情况下扩大数据使用范围。如对本隐私政策有任何疑问、意见或数据处理请求，请通过下方邮箱联系，我们会在收到后尽快回复。</p>
+    <div class="contact">
+      <code id="email">1095950397@qq.com</code>
+      <button type="button" id="copy" aria-label="复制联系邮箱">复制邮箱</button>
+      <a href="mailto:1095950397@qq.com"><button type="button">发送邮件</button></a>
+    </div>
+    <p id="hint" style="font-size:12px;color:#9d8e7f"></p>
+  </section>
+
+  <footer>© 2026 Summa · 星尘计算器 · <a href="./">返回首页</a></footer>
+</main>
+<script>
+  document.getElementById('copy').addEventListener('click', async () => {
+    const email = document.getElementById('email').textContent.trim();
+    let ok = false;
+    try { await navigator.clipboard.writeText(email); ok = true; } catch {
+      const t = document.createElement('textarea');
+      t.value = email; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch {}
+      t.remove();
+    }
+    const hint = document.getElementById('hint');
+    hint.textContent = ok ? '邮箱已复制' : '复制失败，请手动选择邮箱地址';
+    setTimeout(() => { hint.textContent = ''; }, 2200);
+  });
+</script>
+</body>
+</html>

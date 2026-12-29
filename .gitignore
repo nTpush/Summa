@@ -1,0 +1,12 @@
+.DS_Store
+.derivedData/
+.derivedData-release/
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.swp
+*.tmp
+~$*
+*.docx~tplv-*
