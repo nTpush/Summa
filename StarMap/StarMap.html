@@ -79,17 +79,10 @@ figcaption{display:flex;flex-direction:column;align-items:center;margin-top:calc
 #resultMenu.on{display:flex}
 #resultMenu button{padding:7px 11px;border-radius:8px;font-size:12px;color:#e6f0ff;letter-spacing:.04em}
 #resultMenu button:active{background:rgba(210,226,255,.16)}
-#intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;pointer-events:none;text-align:center;padding:28px;background:radial-gradient(ellipse closest-side,rgba(4,11,30,.70),rgba(4,11,30,.30) 68%,transparent);opacity:0;transition:opacity .9s ease}
-body.intro #intro{opacity:1}
-#intro .lead{font-size:clamp(19px,5vw,26px);font-weight:350;letter-spacing:.24em;color:rgb(var(--light));text-shadow:0 0 22px rgba(var(--a),.55)}
-#intro .sub{font-size:12px;letter-spacing:.18em;color:rgba(var(--light),.78)}
-#intro .cues{display:flex;flex-direction:column;gap:7px;margin-top:12px;font-size:11px;letter-spacing:.06em;color:rgba(var(--light),.62)}
-#intro .cues b{font-weight:450;color:rgba(var(--light),.92)}
 /* 深空长曝光：独立画布由开场页与观星页共用 */
 #deepSky{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse 120% 90% at 50% 42%,#0b1533 0%,#050a1b 56%,#030612 100%);transition:opacity .6s ease,transform .86s ease-out;will-change:transform,opacity}
 body.opening #deepSky,body.opening-exit #deepSky,body.observatory #deepSky{opacity:1}
 body.opening .universe,body.opening-exit .universe{opacity:0;pointer-events:none;transition:opacity .6s ease}
-body.opening #intro,body.opening-exit #intro{opacity:0}
 body.opening-exit .universe{opacity:1;transition:opacity .62s ease}
 body.opening-exit #deepSky,body.opening-exit #opening{opacity:0;transition:opacity .62s ease}
 #opening{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .62s ease}
@@ -537,11 +530,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
   <div class="sr" id="lockReason">星尘正在连成星座，请稍候。按 AC 可立即中断并清除。</div>
   <canvas id="effects" aria-hidden="true"></canvas>
-  <div id="intro" aria-hidden="true">
-    <div class="lead">归于精确，望向无限</div>
-    <div class="sub">回归与展望，无限遐想</div>
-    <div class="cues"><span>此刻 · <b>星尘慢行</b>，轻点数字即可开始</span><span>右上角「<b>归于精确</b>」· 完整科学计算器</span></div>
-  </div>
   <div id="opening" aria-hidden="true"><span class="opening-line"></span></div>
   <div id="observatory" aria-hidden="true">
     <div class="obs-top">
@@ -1607,11 +1595,8 @@ try{
   const stored=JSON.parse(localStorage.getItem(storeKey)||'[]');
   if(Array.isArray(stored))entries=stored.filter(item=>item&&typeof item.value==='string'&&/^-?\d+(\.\d+)?(e[-+]?\d+)?$/i.test(item.value)&&item.value.length<40&&typeof item.expression==='string').slice(0,50);
 }catch{memoryOnly()}
-let introTimer;
-const hideIntro=()=>{clearTimeout(introTimer);body.classList.remove('intro')};
-const startIntro=()=>{if(first){body.classList.add('intro');introTimer=setTimeout(hideIntro,6500)}};
 const savePrefs=()=>save(configKey,{...prefs,seen:!first,soundTouched});
-const markSeen=()=>{if(first){first=false;savePrefs();hideIntro()}};
+const markSeen=()=>{if(first){first=false;savePrefs()}};
 const hint=text=>{
   clearTimeout(noteTimer);
   $('note').textContent=text;$('note').classList.add('on');
@@ -1998,7 +1983,7 @@ function finishOpening(){
   openingActive=false;clearTimeout(openingExitTimer);
   deepSky?.cancelOpening();
   body.classList.remove('opening','opening-exit');
-  deepSky?.wake();startIntro();
+  deepSky?.wake();
 }
 function beginOpening(){
   if(quiet()||location.search.includes('no-opening'))return;
@@ -2007,7 +1992,7 @@ function beginOpening(){
     body.classList.add('opening-exit');
     openingExitTimer=setTimeout(()=>{
       openingActive=false;body.classList.remove('opening','opening-exit');
-      deepSky?.cancelOpening();deepSky?.wake();startIntro();
+      deepSky?.cancelOpening();deepSky?.wake();
     },620);
   });
 }
@@ -2088,7 +2073,7 @@ obsMap.addEventListener('keydown',e=>{
 function openObservatory(){
   if(openingActive)finishOpening();
   if(past.open)past.close();if(settings.open)settings.close();
-  hideResultMenu();hideIntro();
+  hideResultMenu();
   observatoryOpen=true;body.classList.add('observatory');observatory.setAttribute('aria-hidden','false');
   deepSky?.wake();refreshObservatory();
   $('obsBack').focus({preventScroll:true});
