@@ -6,8 +6,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| App 名称（中文） | Summa · 星尘计算器 |
-| App 名称（英文，可选） | Summa: Stardust Calculator |
+| App 名称（中文 / 英文） | Summa |
 | 副标题 | 归于精确，望向无限 |
 | 英文副标题 | Return to precision. Look toward the infinite. |
 | Bundle ID | `com.ntpush.summa`（需在 App Store Connect 注册同名 App ID） |
