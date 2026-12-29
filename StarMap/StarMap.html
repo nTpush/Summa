@@ -46,7 +46,9 @@ svg{display:block;flex-shrink:0}
 .universe{position:relative;display:grid;min-height:100vh;min-height:100svh;grid-template-rows:var(--ends) 1fr var(--ends);align-items:center;padding:var(--safeT) var(--safeR) var(--safeB) var(--safeL);transition:opacity .55s}
 body.asleep .universe{opacity:.46;transition-duration:2.6s}
 header,footer{padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+header{gap:12px}
 footer{display:grid;grid-template-columns:1fr auto 1fr}
+footer .observe-slot{justify-self:start}
 footer .palettes{justify-self:end}
 h1{display:flex;align-items:center;gap:13px;font-size:calc(1.16 * var(--sc));font-weight:500;letter-spacing:.17em;line-height:1.32;text-shadow:0 0 12px #b9d7ff44}
 h1 small{display:block;color:rgb(var(--light));opacity:.75;font-size:10px;font-weight:400;letter-spacing:.12em;margin:5px 0 0 2px;white-space:nowrap}
@@ -88,7 +90,7 @@ body.opening-exit #deepSky,body.opening-exit #opening{opacity:0;transition:opaci
 #opening{position:fixed;inset:0;z-index:7;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .62s ease}
 body.opening #opening{opacity:1}
 #opening .opening-line{display:block;height:1px;width:0;background:linear-gradient(90deg,transparent,rgba(var(--light),.88),transparent);box-shadow:0 0 14px rgba(var(--a),.72);opacity:0}
-.observe-trigger{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(210,226,255,.28);background:rgba(210,226,255,.09);color:rgba(210,226,255,.88);font-size:10px;font-weight:400;letter-spacing:.10em;opacity:.86;transition:opacity .25s,background .25s,border-color .25s}
+.observe-trigger{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:14px;border:1px solid rgba(210,226,255,.22);background:rgba(210,226,255,.06);color:rgba(210,226,255,.78);font-size:10px;font-weight:400;letter-spacing:.10em;opacity:.78;transition:opacity .25s,background .25s,border-color .25s}
 .observe-trigger svg{width:12px;height:12px;stroke-width:1.5;flex:none}
 .observe-trigger:hover{opacity:1;background:rgba(210,226,255,.12);border-color:rgba(210,226,255,.36)}
 #observatory{position:fixed;inset:0;z-index:8;display:none;flex-direction:column;padding:calc(var(--safeT) + 16px) calc(var(--safeR) + 20px) calc(var(--safeB) + 16px) calc(var(--safeL) + 20px);color:#eaf2ff}
@@ -262,15 +264,14 @@ summary{font-size:.91em;line-height:44px;color:rgb(var(--light));cursor:pointer}
   .logo{height:34px;width:34px}
   .icon{width:44px;height:44px}
   .icon svg{height:20px;width:20px}
-  nav{gap:6px;margin-right:-6px}
-  #science{padding:0 9px;gap:4px}
+  nav{gap:4px;margin-right:-4px}
+  #science{padding:0 8px;gap:4px}
   #science svg{width:13px;height:13px}
   #science .word{font-size:10px;letter-spacing:.02em}
   #status svg{display:none}
   #status{max-width:64%}
   #screen{display:none}
-  .observe-trigger span{display:none}
-  .observe-trigger{width:28px;padding:0;justify-content:center}
+  .observe-trigger{height:26px;padding:0 9px;font-size:9px;letter-spacing:.08em;opacity:.72}
   .obs-title{font-size:12px;letter-spacing:.12em}
   .obs-val{font-size:22px}
   .toggle{width:33px;height:19px}
@@ -455,7 +456,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <path d="M24 1Q25.1 22 42 24Q25.1 26 24 47Q22.9 26 6 24Q22.9 22 24 1"/>
           <circle cx="37.2" cy="11.3" r="2.4"/><circle cx="10.7" cy="35.9" r="1.95"/>
         </g>
-      </svg><span>星尘计算器<small>归于精确，望向无限</small></span><button id="observe" class="observe-trigger" aria-label="观星 · 查看深空计算轨迹" title="观星 · 计算轨迹"><svg><use href="#i-nebula"/></svg><span>观星</span></button></h1>
+      </svg><span>星尘计算器<small>归于精确，望向无限</small></span></h1>
       <nav aria-label="工具">
         <button class="icon" id="science" aria-label="归于精确 · 科学计算器" title="归于精确 · 科学计算器"><svg><use href="#i-calc"/></svg><span class="word">归于精确</span></button>
         <button class="icon" id="history" aria-label="历史记录" title="历史记录" aria-haspopup="dialog"><svg><use href="#i-history"/></svg></button>
@@ -522,7 +523,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </section>
     </main>
     <footer>
-      <div aria-hidden="true"></div>
+      <div class="observe-slot"><button id="observe" class="observe-trigger" aria-label="观星 · 查看深空计算轨迹" title="观星 · 计算轨迹"><svg><use href="#i-nebula"/></svg><span>观星</span></button></div>
       <div id="status" role="status" aria-live="polite" aria-atomic="true"><svg aria-hidden="true"><use href="#i-light"/></svg><span id="statusText"></span></div>
       <div class="palettes" role="group" aria-label="星空配色"><button data-mode="ring" aria-label="静夜蓝" title="静夜蓝"></button><button data-mode="wave" aria-label="极光青" title="极光青"></button><button data-mode="nebula" aria-label="星云粉" title="星云粉"></button></div>
     </footer>
