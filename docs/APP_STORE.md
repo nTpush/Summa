@@ -6,7 +6,7 @@
 
 | 项目 | 内容 |
 |---|---|
-| App 名称（中文 / 英文） | Summa |
+| App 名称（中文 / 英文） | 星尘计算器 |
 | 副标题 | 归于精确，望向无限 |
 | 英文副标题 | Return to precision. Look toward the infinite. |
 | Bundle ID | `com.ntpush.summa`（需在 App Store Connect 注册同名 App ID） |
@@ -30,7 +30,7 @@
 ## 3. 应用描述（中文）
 
 ```
-Summa · 星尘计算器 —— 归于精确，望向无限。
+星尘计算器 —— 归于精确，望向无限。
 
 同一件作品的两种表情，通过右上角「归于精确」/「望向无限」互相切换，切换不打断输入，也不清空历史。
 
